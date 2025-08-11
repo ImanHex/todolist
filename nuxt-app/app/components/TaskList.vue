@@ -1,34 +1,71 @@
 <template>
-  <div>
-    <h1>Task List</h1>
-    <div
-      v-for="task in taskStore.tasks"
+  <div class="grid gap-3">
+    <UCard
+      v-for="task in pagedTasks"
       :key="task.id"
-      class="flex items-center gap-2 mb-1"
+      class="flex items-center justify-between w-96 relative"
     >
-      <UCheckbox
-        color="primary"
-        v-model="task.done"
-        @change="taskDone(task.id)"
-      />
-      <span :class="task.done ? 'line-through opacity-60' : ''">
-        {{ task.title }}
-      </span>
-      <UButton
-        variant="soft"
-        size="xs"
-        @click="deleteTask(task.id)"
-      >
-        Delete
-      </UButton>
-    </div>
+      <div class="flex items-center gap-3">
+        <UCheckbox
+          color="primary"
+          v-model="task.done"
+          @change="taskDone(task.id)"
+        />
+        <span :class="task.done ? 'line-through opacity-60' : ''">
+          {{ task.title }}
+        </span>
+        <span
+          :class="[
+            'px-1 py-1 rounded-full text-xs font-semibold',
+            task.priority === 'high'
+              ? 'bg-red-200 text-red-800'
+              : task.priority === 'medium'
+              ? 'bg-yellow-200 text-yellow-800'
+              : 'bg-blue-200 text-blue-800',
+          ]"
+        >
+          {{ task.priority }}
+        </span>
+        <UButton
+          class="absolute right-2"
+          variant="outline"
+          size="xs"
+          color="error"
+          @click="deleteTask(task.id)"
+        >
+          Delete
+        </UButton>
+      </div>
+    </UCard>
   </div>
+  <UPagination v-model:page="page" :total="total" :page-count="pageSize" />
 </template>
 
 <script setup lang="ts">
-
 const taskStore = TaskStore();
 await taskStore.getTask();
+
+const { tasks } = storeToRefs(taskStore);
+
+const page = ref(1);
+const pageSize = ref(5);
+
+const total = computed(() => tasks.value.length);
+
+const startIndex = computed(() => (page.value - 1) * pageSize.value);
+const endIndex = computed(() =>
+  Math.min(startIndex.value + pageSize.value, total.value)
+);
+const pagedTasks = computed(() =>
+  [...tasks.value].reverse().slice(startIndex.value, endIndex.value)
+);
+
+watch(
+  () => tasks.value.length,
+  () => {
+    page.value = 1;
+  }
+);
 
 const deleteTask = async (id: number) => {
   await taskStore.deleteTask(id);

@@ -1,19 +1,16 @@
 <template>
-  <form @submit.prevent="handleSubmit">
-    <input
-      v-model="newTask.title"
-      placeholder="I need to ..."
-      class="border p-2 rounded"
-    />
-      <USelect
+  <UForm :state="newTask"  class="p-3 flex gap-2" @submit="handleSubmit">
+    <UInput v-model="newTask.title"  placeholder="I need to do..."/>
+     <USelect
       v-model="newTask.priority"
       :items="priorities"
-      placeholder="Select priority"
+      placeholder="priority"
     />
-    <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">
-      Add Task
-    </button>
-  </form>
+    <UButton type="submit">
+      Submit
+    </UButton>
+  </UForm>
+
 </template>
 
 <script setup lang="ts">
@@ -31,12 +28,10 @@ const newTask = ref<NewTask>({
 
 })
 
-function handleSubmit() {
+async function handleSubmit() {
 
   if (!newTask.value.title.trim()) return
-
-  store.addTask({ ...newTask.value })
-
+  await store.addTask({ ...newTask.value }) 
   newTask.value = { title: '', priority: 'medium', done: false }
 }
 
