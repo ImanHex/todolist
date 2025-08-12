@@ -1,5 +1,6 @@
 <template>
   <div class="grid gap-3">
+    <!-- select priorities -->
     <div class="w-full flex justify-end">
       <USelect
         v-model="selected"
@@ -7,6 +8,7 @@
         class="w-28"
       />
     </div>
+    <!-- card display -->
     <UCard
       v-for="task in pagedTasks"
       :key="task.id"
@@ -33,6 +35,8 @@
         >
           {{ task.priority }}
         </span>
+
+        <!-- delete task btn -->
         <UButton
           class="absolute right-2"
           variant="outline"
@@ -54,8 +58,9 @@
   />
 </template>
 
+
 <script setup lang="ts">
-import { select } from "#build/ui";
+
 import type { Priority, PriorityFilter } from "~/types/task";
 
 const selected = ref<PriorityFilter>("all");
@@ -67,12 +72,14 @@ const { tasks } = storeToRefs(taskStore);
 const page = ref(1);
 const pageSize = ref(5);
 
+//filter prorities 
 const filtered = computed(() =>
   selected.value === "all"
     ? tasks.value
     : taskStore.filterByPriority(selected.value as Priority)
 );
 
+//pagination
 const total = computed(() => filtered.value.length);
 
 const startIndex = computed(() => (page.value - 1) * pageSize.value);

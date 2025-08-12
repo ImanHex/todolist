@@ -1,7 +1,15 @@
 <template>
-  <div class="min-h-screen flex flex-col items-center justify-center gap-6 bg-gray-100">
-    <app-header/>
-    <TaskForm />
-    <TaskList />
+  <div class="min-h-screen">
+    <header class="p-5 bg-green-100">
+      <AppHeader />
+      <div class="mt-4 flex justify-center">
+        <TaskForm />
+      </div>
+    </header>
+    <div
+      class="p-5 flex flex-col justify-center items-center gap-3 bg-gray-50"
+    >
+      <TaskList />
+    </div>
   </div>
 </template>
