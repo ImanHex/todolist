@@ -61,12 +61,6 @@
       "id": "11"
     },
     {
-      "title": "Research Vue 3 Composition API",
-      "priority": "medium",
-      "done": false,
-      "id": "12"
-    },
-    {
       "title": "Car maintenance",
       "priority": "high",
       "done": false,
@@ -124,6 +118,12 @@
       "id": "2216",
       "title": "Count stock",
       "priority": "high",
+      "done": false
+    },
+    {
+      "id": "4245",
+      "title": "Shopping",
+      "priority": "low",
       "done": false
     }
   ]

@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { useTaskApi } from '../../composable/useTaskApi'
-import type { NewTask, Task } from '../types/task'
+import type { NewTask, Priority, Task } from '../types/task'
 
 export const TaskStore = defineStore('task', {
   state: () => ({
@@ -42,5 +42,9 @@ export const TaskStore = defineStore('task', {
       const updated = await api.updateDone(id, task.done)
       task.done = updated.done
     },
+    filterByPriority(priority: Priority) {
+      return this.tasks.filter(t => t.priority === priority)
+    }
   },
+  
 })

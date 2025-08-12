@@ -1,5 +1,12 @@
 <template>
   <div class="grid gap-3">
+    <div class="w-full flex justify-end">
+      <USelect
+        v-model="selected"
+        :items="['all', 'high', 'medium', 'low']"
+        class="w-28"
+      />
+    </div>
     <UCard
       v-for="task in pagedTasks"
       :key="task.id"
@@ -38,10 +45,20 @@
       </div>
     </UCard>
   </div>
-  <UPagination v-model:page="page" :items-per-page="5" :total="total"  :sibling-count="1" />
+  <!-- <p>{{ filtered.length }}</p> -->
+  <UPagination
+    v-model:page="page"
+    :items-per-page="5"
+    :total="total"
+    :sibling-count="1"
+  />
 </template>
 
 <script setup lang="ts">
+import { select } from "#build/ui";
+import type { Priority, PriorityFilter } from "~/types/task";
+
+const selected = ref<PriorityFilter>("all");
 const taskStore = TaskStore();
 await taskStore.getTask();
 
@@ -50,20 +67,26 @@ const { tasks } = storeToRefs(taskStore);
 const page = ref(1);
 const pageSize = ref(5);
 
-const total = computed(() => tasks.value.length);
+const filtered = computed(() =>
+  selected.value === "all"
+    ? tasks.value
+    : taskStore.filterByPriority(selected.value as Priority)
+);
+
+const total = computed(() => filtered.value.length);
 
 const startIndex = computed(() => (page.value - 1) * pageSize.value);
 const endIndex = computed(() =>
   Math.min(startIndex.value + pageSize.value, total.value)
 );
 const pagedTasks = computed(() =>
-  [...tasks.value].reverse().slice(startIndex.value, endIndex.value)
+  [...filtered.value].reverse().slice(startIndex.value, endIndex.value)
 );
 
 watch([total, pageSize], () => {
-  const maxPage = Math.max(1, Math.ceil(total.value / pageSize.value))
-  if (page.value > maxPage) page.value = 1
-})
+  const maxPage = Math.max(1, Math.ceil(total.value / pageSize.value));
+  if (page.value > maxPage) page.value = 1;
+});
 
 watch(
   () => tasks.value.length,

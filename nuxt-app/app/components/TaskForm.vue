@@ -1,5 +1,5 @@
 <template>
-  <UForm :state="newTask" class="flex gap-2 bg-white shadow-xl p-4 rounded-md" @submit="handleSubmit"  >
+  <UForm :state="newTask" class="flex gap-2 bg-white shadow-sm p-4 rounded-md" @submit="handleSubmit"  >
     <UInput v-model="newTask.title" placeholder="I need to do..." />
     <USelect
       v-model="newTask.priority"

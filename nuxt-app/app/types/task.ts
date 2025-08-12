@@ -10,3 +10,6 @@ export interface NewTask {
   priority: string
   done: boolean
 }
+
+export type Priority = 'low' | 'medium' | 'high'
+export type PriorityFilter = 'all' | Priority
