@@ -1,38 +1,47 @@
 <template>
-  <UForm :state="newTask"  class="p-3 flex gap-2" @submit="handleSubmit">
-    <UInput v-model="newTask.title"  placeholder="I need to do..."/>
-     <USelect
+  <UForm :state="newTask" class="flex gap-2 bg-white shadow-xl p-4 rounded-md" @submit="handleSubmit"  >
+    <UInput v-model="newTask.title" placeholder="I need to do..." />
+    <USelect
       v-model="newTask.priority"
       :items="priorities"
       placeholder="priority"
     />
-    <UButton type="submit">
-      Submit
-    </UButton>
+    <UButton type="submit"> Submit </UButton>
   </UForm>
-
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { NewTask } from '~/types/task'
 
-
 const store = TaskStore()
 const priorities = ['low', 'medium', 'high']
 
 const newTask = ref<NewTask>({
     title: '',
-    priority: 'medium',
+    priority: '',
     done: false,
 
 })
 
+
 async function handleSubmit() {
 
-  if (!newTask.value.title.trim()) return
-  await store.addTask({ ...newTask.value }) 
-  newTask.value = { title: '', priority: 'medium', done: false }
-}
+  try{
 
+    if (!newTask.value.title.trim()) return
+
+    if(!newTask.value.priority){
+      newTask.value.priority = 'medium'
+    }
+
+    await store.addTask({ ...newTask.value })
+
+    newTask.value = { title: '', priority: '', done: false }
+
+  }catch{
+    console.log("cant add new task")
+  }
+
+}
 </script>

@@ -16,7 +16,7 @@
         </span>
         <span
           :class="[
-            'px-1 py-1 rounded-full text-xs font-semibold',
+            'px-2 py-1 rounded-full text-xs font-semibold',
             task.priority === 'high'
               ? 'bg-red-200 text-red-800'
               : task.priority === 'medium'
@@ -38,7 +38,7 @@
       </div>
     </UCard>
   </div>
-  <UPagination v-model:page="page" :total="total" :page-count="pageSize" />
+  <UPagination v-model:page="page" :items-per-page="5" :total="total"  :sibling-count="1" />
 </template>
 
 <script setup lang="ts">
@@ -59,6 +59,11 @@ const endIndex = computed(() =>
 const pagedTasks = computed(() =>
   [...tasks.value].reverse().slice(startIndex.value, endIndex.value)
 );
+
+watch([total, pageSize], () => {
+  const maxPage = Math.max(1, Math.ceil(total.value / pageSize.value))
+  if (page.value > maxPage) page.value = 1
+})
 
 watch(
   () => tasks.value.length,
